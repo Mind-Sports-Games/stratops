@@ -4,7 +4,7 @@ import { Context, IllegalSetup, PositionError } from '../../chess';
 import { makeFen } from '../../fen';
 import { Material, Setup } from '../../setup';
 import { SquareSet } from '../../squareSet';
-import { PlayerIndex, Rules } from '../../types';
+import { Piece, PlayerIndex, Rules, Square } from '../../types';
 import { defined } from '../../util';
 import { GameFamily } from './GameFamily';
 
@@ -50,6 +50,10 @@ export class Crazyhouse extends GameFamily {
 
   override clone(): Crazyhouse {
     return super.clone() as Crazyhouse;
+  }
+
+  protected override playCaptureAt(square: Square, captured: Piece): void {
+    super.playCaptureAt(square, captured.promoted ? { ...captured, role: 'p-piece', promoted: false } : captured);
   }
 
   override dropDests(ctx?: Context): SquareSet {
