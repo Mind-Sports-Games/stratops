@@ -37,8 +37,8 @@ export const INITIAL_FEN = INITIAL_EPD + ' 0 1';
 export const EMPTY_BOARD_FEN = '8/8/8/8/8/8/8/8';
 export const EMPTY_EPD = EMPTY_BOARD_FEN + ' w - -';
 export const EMPTY_FEN = EMPTY_EPD + ' 0 1';
-export const COMMA_FEN_RULES = ['oware', 'togyzkumalak', 'bestemshe', 'backgammon', 'hyper', 'nackgammon'];
-export const MANCALA_FEN_VARIANT = ['oware', 'togyzkumalak', 'bestemshe'];
+export const COMMA_FEN_RULES = ['oware', 'togyzkumalak', 'bestemshe', 'mangala', 'backgammon', 'hyper', 'nackgammon'];
+export const MANCALA_FEN_VARIANT = ['oware', 'togyzkumalak', 'bestemshe', 'mangala'];
 
 export enum InvalidFen {
   Fen = 'ERR_FEN',
@@ -980,7 +980,7 @@ export const parseDefaultFen = (rules: Rules) => (fen: string): Result<Setup, Fe
 // ------------------------------------------------------------------------------
 // Regular fen parsing
 export const parseFen = (rules: Rules) => (fen: string): Result<Setup, FenError> => {
-  if (rules === 'oware' || rules === 'togyzkumalak' || rules === 'bestemshe') {
+  if (rules === 'oware' || rules === 'togyzkumalak' || rules === 'bestemshe' || rules === 'mangala') {
     return parseMancalaFen(rules)(fen);
   } else if (rules === 'go9x9' || rules === 'go13x13' || rules === 'go19x19') {
     return parseGoFen(rules)(fen);

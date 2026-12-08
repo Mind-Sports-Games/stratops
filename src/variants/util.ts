@@ -49,6 +49,8 @@ import { Go9x9 } from './go/Go9x9';
 import { GameFamily as LinesOfActionGameFamily } from './linesofaction/GameFamily';
 import { LinesOfAction } from './linesofaction/LinesOfAction';
 import { ScrambledEggs } from './linesofaction/ScrambledEggs';
+import { GameFamily as MangalaGameFamily } from './mangala/GameFamily';
+import { Mangala } from './mangala/Mangala';
 import { AntiOthello } from './othello/AntiOthello';
 import { GameFamily as OthelloGameFamily } from './othello/GameFamily';
 import { GrandOthello } from './othello/GrandOthello';
@@ -124,6 +126,8 @@ export function variantClass(rules: Rules): typeof Variant {
       return Togyzkumalak.getClass();
     case 'bestemshe':
       return Bestemshe.getClass();
+    case 'mangala':
+      return Mangala.getClass();
     case 'go9x9':
       return Go9x9.getClass();
     case 'go13x13':
@@ -245,6 +249,8 @@ export function variantKeyToRules(variantKey?: VariantKey | string): Rules {
       return 'togyzkumalak';
     case VariantKey.bestemshe:
       return 'bestemshe';
+    case VariantKey.mangala:
+      return 'mangala';
     case VariantKey.go9x9:
       return 'go9x9';
     case VariantKey.go13x13:
@@ -333,6 +339,8 @@ export function gameFamilyClass(gameFamilyKey?: GameFamilyKey): typeof Variant {
       return OwareGameFamily.getClass();
     case GameFamilyKey.togyzkumalak:
       return TogyzkumalakGameFamily.getClass();
+    case GameFamilyKey.mangala:
+      return MangalaGameFamily.getClass();
     case GameFamilyKey.go:
       return GoGameFamily.getClass();
     case GameFamilyKey.backgammon:

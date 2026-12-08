@@ -22,7 +22,7 @@ const CASES: Case[] = [
   },
   { keys: ['oware'], fen: '4S,4S,4S,4S,4S,4S/4S,4S,4S,4S,4S,4S 7 4 S 1', p1: 7, p2: 4 },
   {
-    keys: ['togyzkumalak', 'bestemshe'],
+    keys: ['togyzkumalak', 'bestemshe', 'mangala'],
     fen: '9S,9S,9S,9S,9S,9S,9S,9S,9S/9S,9S,9S,9S,9S,9S,9S,9S,9S 23 15 S 0',
     p1: 23,
     p2: 15,
@@ -83,6 +83,7 @@ describe('score', () => {
         'go9x9',
         'grandabalone',
         'hyper',
+        'mangala',
         'nackgammon',
         'octagonflipello',
         'oware',
