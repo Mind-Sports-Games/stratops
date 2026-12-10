@@ -4,8 +4,8 @@ import * as fp from './fp.js';
 import { defaultSetup, Material, type MaterialSide, RemainingChecks, type Setup } from './setup.js';
 import { SquareSet } from './squareSet.js';
 import {
+  type Action,
   FILE_NAMES,
-  type Move,
   type OpeningStep,
   type Piece,
   type PlayerIndex,
@@ -380,7 +380,7 @@ export const parseFenSquare = (rules: Rules) => (part: fp.Option<string>): Resul
     ),
   );
 
-export const parseLastMove = (rules: Rules) => (part: fp.Option<string>): Result<fp.Option<Move>, FenError> =>
+export const parseLastMove = (rules: Rules) => (part: fp.Option<string>): Result<fp.Option<Action>, FenError> =>
   fp.pipe(
     part,
     O.filter(part => part.includes('½')),
@@ -1150,7 +1150,7 @@ const backgammonFenParts = (setup: Setup): string[] => [
 
 const playerTurn = (setup: Setup): string => (setup.turn === 'p1' ? 'w' : 'b');
 
-export const makeLastMove = (rules: Rules) => (move: Move): string => `½${makeUci(rules)(move)}`;
+export const makeLastMove = (rules: Rules) => (move: Action): string => `½${makeUci(rules)(move)}`;
 
 const chessVariantFenParts = (rules: Rules) => (setup: Setup, opts?: FenOpts): string[] => [
   playerTurn(setup),

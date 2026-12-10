@@ -1,7 +1,7 @@
 import { Result } from '@badrap/result';
 import { IllegalSetup, PositionError } from '../../chess';
 import { SquareSet } from '../../squareSet';
-import { Move } from '../../types';
+import { Action } from '../../types';
 import { defined, opposite } from '../../util';
 import { GameFamilyKey, VariantKey } from '../types';
 import { Variant } from '../Variant';
@@ -32,7 +32,7 @@ export abstract class GameFamily extends Variant {
     ];
   }
 
-  override play(move: Move): void {
+  override play(move: Action): void {
     super.play(move);
     if (this.remainingChecks && this.isCheck()) {
       const checker = opposite(this.turn);

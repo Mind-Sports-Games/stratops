@@ -1,10 +1,11 @@
 import type * as fp from './fp.js';
 import {
+  type Action,
   type BoardDimensions,
   type CastlingSide,
   FILE_NAMES,
   isDrop,
-  type Move,
+  isLift,
   type PlayerIndex,
   RANK_NAMES,
   type Role,
@@ -189,9 +190,12 @@ export const makeSquare = (rules: Rules) => (square: Square): SquareName => {
   return (FILE_NAMES[squareFile(rules)(square)] + RANK_NAMES[squareRank(rules)(square)]) as SquareName;
 };
 
-export const parseUci = (rules: Rules) => (str: string): Move | undefined => {
+export const parseUci = (rules: Rules) => (str: string): Action | undefined => {
   const square = parseSquare(rules);
-  if (str[1] === '@') {
+  if (str[0] === '^') {
+    const pos = square(str.slice(1));
+    if (defined(pos)) return { pos };
+  } else if (str[1] === '@') {
     const role = charToRole(str[0]);
     const to = square(str.slice(2));
     if (role && defined(to)) return { role, to };
@@ -219,10 +223,11 @@ export const parseUci = (rules: Rules) => (str: string): Move | undefined => {
 
 /**
  * Converts a move to UCI notation, like `g1f3` for a normal move,
- * `a7a8q` for promotion to a queen, and `Q@f7` for a Crazyhouse drop.
+ * `a7a8q` for promotion to a queen, `Q@f7` for a Crazyhouse drop and `^d1` for a lift.
  */
-export const makeUci = (rules: Rules) => (move: Move): string => {
+export const makeUci = (rules: Rules) => (move: Action): string => {
   if (isDrop(move)) return `${roleToChar(move.role).toUpperCase()}@${makeSquare(rules)(move.to)}`;
+  if (isLift(move)) return `^${makeSquare(rules)(move.pos)}`;
   return (
     makeSquare(rules)(move.from) + makeSquare(rules)(move.to) + (move.promotion ? roleToChar(move.promotion) : '')
   );

@@ -5,9 +5,10 @@ import { type FenError, parseFen } from '../../fen';
 import { Material, type Setup } from '../../setup';
 import { SquareSet } from '../../squareSet';
 import {
+  type Action,
   type BoardDimensions,
   isDrop,
-  type Move,
+  isLift,
   type Outcome,
   type PlayerIndex,
   type Role,
@@ -198,12 +199,14 @@ export abstract class GameFamily extends Variant {
     );
   }
 
-  override isLegal(move: Move, ctx?: Context): boolean {
+  override isLegal(move: Action, ctx?: Context): boolean {
+    if (isLift(move)) return false;
     if (isDrop(move)) return this.counterInPocket() === move.role && this.dropDests(ctx).has(move.to);
     return !move.promotion && this.dests(move.from, ctx).has(move.to);
   }
 
-  override play(move: Move): void {
+  override play(move: Action): void {
+    if (isLift(move)) return;
     const actor = this.turn;
     if (isDrop(move)) {
       if (this.pockets) this.pockets[actor][move.role]--;

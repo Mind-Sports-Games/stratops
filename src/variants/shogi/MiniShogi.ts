@@ -2,7 +2,7 @@ import { Result } from '@badrap/result';
 import { Board } from '../../board';
 import { PositionError } from '../../chess';
 import type { Setup } from '../../setup';
-import type { BoardDimensions, Move, Role, Rules } from '../../types';
+import type { Action, BoardDimensions, Role, Rules } from '../../types';
 import { charToRole, defined, parseSquare } from '../../util';
 import { GameFamily } from './GameFamily';
 
@@ -24,7 +24,7 @@ export class MiniShogi extends GameFamily {
     return this;
   }
 
-  static parseUci = (str: string, board: Board): Move | undefined => {
+  static parseUci = (str: string, board: Board): Action | undefined => {
     let promotion: Role | undefined;
     const square = parseSquare('minishogi');
 

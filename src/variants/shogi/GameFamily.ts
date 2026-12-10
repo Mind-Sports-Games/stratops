@@ -2,7 +2,7 @@ import { Result } from '@badrap/result';
 import { Board } from '../../board';
 import { Castles, type PositionError } from '../../chess';
 import type { Setup } from '../../setup';
-import { isDrop, type Move, type PlayerIndex, Role, SquareName } from '../../types';
+import { type Action, isDrop, isLift, type PlayerIndex, Role, SquareName } from '../../types';
 import { opposite } from '../../util';
 import { ExtendedMoveInfo, GameFamilyKey, Key, LexicalUci, NotationStyle, ParsedMove, VariantKey } from '../types';
 import { Variant } from '../Variant';
@@ -303,7 +303,8 @@ export abstract class GameFamily extends Variant {
     return false;
   }
 
-  override play(move: Move): void {
+  override play(move: Action): void {
+    if (isLift(move)) return;
     const turn = this.turn;
 
     this.halfmoves += 1;
