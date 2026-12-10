@@ -5,9 +5,9 @@ import { type FenError, makeYonkomaFen, parseFen } from '../../fen';
 import type { Setup } from '../../setup';
 import { SquareSet } from '../../squareSet';
 import {
+  type Action,
   type BoardDimensions,
-  isDrop,
-  type Move,
+  isMove,
   type Outcome,
   type Piece,
   type PlayerIndex,
@@ -230,12 +230,12 @@ export abstract class GameFamily extends Variant {
     return all;
   }
 
-  override isLegal(move: Move, _ctx?: Context): boolean {
-    return !isDrop(move) && this.destinations(move.from).includes(move.to);
+  override isLegal(move: Action, _ctx?: Context): boolean {
+    return isMove(move) && this.destinations(move.from).includes(move.to);
   }
 
-  override play(move: Move): void {
-    if (isDrop(move)) return;
+  override play(move: Action): void {
+    if (!isMove(move)) return;
     const piece = this.checkers.get(move.from);
     if (!piece) return;
     this.checkers.delete(move.from);

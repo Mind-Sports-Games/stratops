@@ -16,13 +16,15 @@ import type * as fp from './fp.js';
 import type { Material, RemainingChecks, Setup } from './setup.js';
 import { SquareSet } from './squareSet.js';
 import {
+  type Action,
   type ByCastlingSide,
   type ByPlayerIndex,
   CASTLING_SIDES,
   type CastlingSide,
   isDrop,
+  isLift,
+  isMove,
   type Move,
-  type NormalMove,
   type Outcome,
   type Piece,
   type PlayerIndex,
@@ -275,7 +277,8 @@ export abstract class Position {
     return this.dropDests(ctx).nonEmpty();
   }
 
-  isLegal(move: Move, ctx?: Context): boolean {
+  isLegal(move: Action, ctx?: Context): boolean {
+    if (isLift(move)) return false;
     if (isDrop(move)) {
       if (!this.pockets || this.pockets[this.turn][move.role] <= 0) return false;
       if (move.role === 'p-piece' && SquareSet.backranks64().has(move.to)) return false;
@@ -330,25 +333,28 @@ export abstract class Position {
     return d;
   }
 
-  castlingSide(move: Move): CastlingSide | undefined {
-    if (isDrop(move)) return;
+  castlingSide(move: Action): CastlingSide | undefined {
+    if (!isMove(move)) return;
     const delta = move.to - move.from;
     if (Math.abs(delta) !== 2 && !this.board[this.turn].has(move.to)) return;
     if (!this.board['k-piece'].has(move.from)) return;
     return delta > 0 ? 'h' : 'a';
   }
 
-  normalizeMove(move: Move): Move {
+  normalizeMove(move: Move): Move;
+  normalizeMove(move: Action): Action;
+  normalizeMove(move: Action): Action {
     const castlingSide = this.castlingSide(move);
-    if (!castlingSide) return move;
+    if (!castlingSide || !isMove(move)) return move;
     const rookFrom = this.castles.rook[this.turn][castlingSide];
     return {
-      from: (move as NormalMove).from,
+      from: move.from,
       to: defined(rookFrom) ? rookFrom : move.to,
     };
   }
 
-  play(move: Move): void {
+  play(move: Action): void {
+    if (isLift(move)) return;
     const turn = this.turn;
     const epSquare = this.epSquare;
     const castlingSide = this.castlingSide(move);

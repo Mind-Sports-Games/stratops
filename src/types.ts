@@ -271,25 +271,33 @@ export interface Piece {
   promoted?: boolean;
 }
 
-export interface NormalMove {
+export interface Move {
   from: Square;
   to: Square;
   promotion?: Role;
 }
 
-export interface DropMove {
+export interface Drop {
   role: Role;
   to: Square;
 }
 
-export type Move = NormalMove | DropMove;
+export interface Lift {
+  pos: Square;
+}
 
-export function isDrop(v: Move): v is DropMove {
+export type Action = Move | Drop | Lift;
+
+export function isDrop(v: Action): v is Drop {
   return 'role' in v;
 }
 
-export function isNormal(v: Move): v is NormalMove {
+export function isMove(v: Action): v is Move {
   return 'from' in v;
+}
+
+export function isLift(v: Action): v is Lift {
+  return 'pos' in v;
 }
 
 export const RULES = [
@@ -318,6 +326,7 @@ export const RULES = [
   'oware',
   'togyzkumalak',
   'bestemshe',
+  'mangala',
   'go9x9',
   'go13x13',
   'go19x19',

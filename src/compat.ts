@@ -1,6 +1,6 @@
 import type { Position } from './chess.js';
 import { makeFen, parseFen } from './fen.js';
-import { isDrop, type Move, type Rules, type SquareName } from './types.js';
+import { type Action, isDrop, isLift, type Rules, type SquareName } from './types.js';
 import { makeSquare, squareFile } from './util.js';
 import { variantClass } from './variants/util.js';
 
@@ -29,12 +29,14 @@ export const chessgroundDests =
     return result;
   };
 
-export const chessgroundMove = (rules: Rules) => (move: Move): SquareName[] => {
+export const chessgroundMove = (rules: Rules) => (move: Action): SquareName[] => {
+  if (isLift(move)) return [makeSquare(rules)(move.pos)];
   return isDrop(move) ? [makeSquare(rules)(move.to)] : [makeSquare(rules)(move.from), makeSquare(rules)(move.to)];
 };
 
-export const scalachessCharPair = (rules: Rules) => (move: Move): string => {
+export const scalachessCharPair = (rules: Rules) => (move: Action): string => {
   // TODO: Update this once we have it in scala chess.
+  if (isLift(move)) throw new Error(`scalachessCharPair does not encode lifts: ^${makeSquare(rules)(move.pos)}`);
   if (isDrop(move)) {
     return String.fromCharCode(
       35 + move.to,
@@ -84,6 +86,7 @@ export function playstrategyRules(
     | 'oware'
     | 'togyzkumalak'
     | 'bestemshe'
+    | 'mangala'
     | 'go9x9'
     | 'go13x13'
     | 'go19x19'
@@ -157,6 +160,7 @@ export function playstrategyVariants(
   | 'oware'
   | 'togyzkumalak'
   | 'bestemshe'
+  | 'mangala'
   | 'go9x9'
   | 'go13x13'
   | 'go19x19'

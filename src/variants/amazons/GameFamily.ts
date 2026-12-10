@@ -3,13 +3,13 @@ import { PositionError } from '../../chess';
 import { Option } from '../../fp';
 import { Material, type Setup } from '../../setup';
 import { SquareSet } from '../../squareSet';
-import { type Move, type NormalMove, type PlayerIndex, PLAYERINDEXES } from '../../types';
+import { type Action, type Move, type PlayerIndex, PLAYERINDEXES } from '../../types';
 import { defined } from '../../util';
 import { ExtendedMoveInfo, GameFamilyKey, NotationStyle, VariantKey } from '../types';
 import { Variant } from '../Variant';
 
 export abstract class GameFamily extends Variant {
-  lastMove?: Option<Move>;
+  lastMove?: Option<Action>;
   static override family: GameFamilyKey = GameFamilyKey.amazons;
 
   static algebraicToIndex(coord: string): number {
@@ -19,7 +19,7 @@ export abstract class GameFamily extends Variant {
     return (rank - 1) * this.width + (file - 1);
   }
 
-  static fixFenForLastAction(fen: string, lastMove?: Move): string {
+  static fixFenForLastAction(fen: string, lastMove?: Action): string {
     const fenParts = fen.split(' ');
     if (fenParts.length === 7) {
       if (lastMove) {
@@ -35,7 +35,7 @@ export abstract class GameFamily extends Variant {
           acc[coord] = piece;
           return acc;
         }, {} as Record<string, string>);
-        const move = lastMove as NormalMove;
+        const move = lastMove as Move;
         const from = move.from.toString();
         const to = move.to.toString();
         if (
