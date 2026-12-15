@@ -2,10 +2,21 @@
 import { attacks, bishopAttacks, kingAttacks, knightAttacks, queenAttacks, rookAttacks } from './attacks.js';
 import type { Position } from './chess.js';
 import { SquareSet } from './squareSet.js';
-import { type CastlingSide, FILE_NAMES, isDrop, type Move, RANK_NAMES, type Rules } from './types.js';
+import {
+  type Action,
+  type CastlingSide,
+  type Drop,
+  FILE_NAMES,
+  isDrop,
+  isLift,
+  type Move,
+  RANK_NAMES,
+  type Rules,
+} from './types.js';
 import { charToRole, defined, makeSquare, opposite, parseSquare, roleToChar, squareFile, squareRank } from './util.js';
 
-const makeSanWithoutSuffix = (rules: Rules) => (pos: Position, move: Move): string => {
+const makeSanWithoutSuffix = (rules: Rules) => (pos: Position, move: Action): string => {
+  if (isLift(move)) return '--';
   let san = '';
   if (isDrop(move)) {
     if (move.role !== 'p-piece') san = roleToChar(move.role).toUpperCase();
@@ -56,7 +67,7 @@ const makeSanWithoutSuffix = (rules: Rules) => (pos: Position, move: Move): stri
   return san;
 };
 
-export const makeSanAndPlay = (rules: Rules) => (pos: Position, move: Move): string => {
+export const makeSanAndPlay = (rules: Rules) => (pos: Position, move: Action): string => {
   const san = makeSanWithoutSuffix(rules)(pos, move);
   const movingPlayer = pos.turn;
   pos.play(move);
@@ -66,7 +77,7 @@ export const makeSanAndPlay = (rules: Rules) => (pos: Position, move: Move): str
   return san;
 };
 
-export const makeSanVariation = (rules: Rules) => (pos: Position, variation: Move[]): string => {
+export const makeSanVariation = (rules: Rules) => (pos: Position, variation: Action[]): string => {
   pos = pos.clone();
   const line = [];
   for (let i = 0; i < variation.length; i++) {
@@ -85,11 +96,11 @@ export const makeSanVariation = (rules: Rules) => (pos: Position, variation: Mov
   return line.join('');
 };
 
-export const makeSan = (rules: Rules) => (pos: Position, move: Move): string => {
+export const makeSan = (rules: Rules) => (pos: Position, move: Action): string => {
   return makeSanAndPlay(rules)(pos.clone(), move);
 };
 
-export const parseSan = (rules: Rules) => (pos: Position, san: string): Move | undefined => {
+export const parseSan = (rules: Rules) => (pos: Position, san: string): Move | Drop | undefined => {
   const ctx = pos.ctx();
 
   // Castling

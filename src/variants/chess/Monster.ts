@@ -3,12 +3,12 @@ import { Board } from '../../board';
 import { Castles, Chess, PositionError } from '../../chess';
 import { Option } from '../../fp';
 import { Setup } from '../../setup';
-import { type Move, type NormalMove, type Piece, type Rules } from '../../types';
+import { type Action, type Move, type Piece, type Rules } from '../../types';
 import { defined } from '../../util';
 import { GameFamily } from './GameFamily';
 
 export class Monster extends GameFamily {
-  lastMove?: Option<Move>;
+  lastMove?: Option<Action>;
   static override rules: Rules = 'monster';
   static override standardInitialPosition: boolean = false;
 
@@ -41,7 +41,7 @@ export class Monster extends GameFamily {
     pos.fullmoves = setup.fullmoves;
     pos.lastMove = setup.lastMove;
     if (defined(pos.lastMove)) {
-      const move = pos.lastMove as NormalMove;
+      const move = pos.lastMove as Move;
       const piece: Piece | undefined = pos.board.get(move.from);
       pos.play(move);
       if (move.from === move.to && defined(piece)) {

@@ -102,6 +102,7 @@ export enum GameFamilyKey {
   entropy = 'entropy',
   fiveinarow = 'fiveinarow',
   yonkoma = 'yonkoma',
+  mangala = 'mangala',
 }
 
 export enum VariantKey {
@@ -134,6 +135,7 @@ export enum VariantKey {
   oware = 'oware',
   togyzkumalak = 'togyzkumalak',
   bestemshe = 'bestemshe',
+  mangala = 'mangala',
   go9x9 = 'go9x9',
   go13x13 = 'go13x13',
   go19x19 = 'go19x19',

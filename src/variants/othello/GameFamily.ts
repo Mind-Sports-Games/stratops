@@ -1,7 +1,7 @@
 import { Result } from '@badrap/result';
 import { Context, PositionError } from '../../chess';
 import type { Setup } from '../../setup';
-import { type DropMove, Outcome, PlayerFENChar, type PlayerIndex, type Square } from '../../types';
+import { type Drop, Outcome, PlayerFENChar, type PlayerIndex, type Square } from '../../types';
 import { opposite } from '../../util';
 import * as score from '../score';
 import { GameFamilyKey, NotationStyle, VariantKey } from '../types';
@@ -57,7 +57,7 @@ export abstract class GameFamily extends Variant {
     return false;
   }
 
-  override play(move: DropMove): void {
+  override play(move: Drop): void {
     this.epSquare = undefined;
     this.halfmoves += 1;
     if (this.turn === 'p2') this.fullmoves += 1;
@@ -65,7 +65,7 @@ export abstract class GameFamily extends Variant {
     this.turn = opposite(this.turn);
   }
 
-  protected flipPieces(move: DropMove): void {
+  protected flipPieces(move: Drop): void {
     const turn = this.turn;
     const opponent = opposite(turn);
     const toFlip: Square[] = [];

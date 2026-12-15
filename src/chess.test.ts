@@ -189,3 +189,11 @@ test('king captures unmoved rook', () => {
   pos.play(move);
   expect(makeFen('chess')(pos.toSetup())).toBe('8/8/8/B2p3Q/2qPp1P1/b7/2P2P1P/4K2k w - - 0 2');
 });
+
+test('a lift is not legal in chess and playing one changes nothing', () => {
+  const pos = Chess.default();
+  const lift = parseUci('chess')('^e2')!;
+  expect(pos.isLegal(lift)).toBe(false);
+  pos.play(lift);
+  expect(makeFen('chess')(pos.toSetup())).toBe(INITIAL_FEN);
+});

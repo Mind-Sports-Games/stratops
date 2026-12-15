@@ -4,8 +4,8 @@ import * as fp from './fp.js';
 import { defaultSetup, Material, type MaterialSide, RemainingChecks, type Setup } from './setup.js';
 import { SquareSet } from './squareSet.js';
 import {
+  type Action,
   FILE_NAMES,
-  type Move,
   type OpeningStep,
   type Piece,
   type PlayerIndex,
@@ -37,8 +37,8 @@ export const INITIAL_FEN = INITIAL_EPD + ' 0 1';
 export const EMPTY_BOARD_FEN = '8/8/8/8/8/8/8/8';
 export const EMPTY_EPD = EMPTY_BOARD_FEN + ' w - -';
 export const EMPTY_FEN = EMPTY_EPD + ' 0 1';
-export const COMMA_FEN_RULES = ['oware', 'togyzkumalak', 'bestemshe', 'backgammon', 'hyper', 'nackgammon'];
-export const MANCALA_FEN_VARIANT = ['oware', 'togyzkumalak', 'bestemshe'];
+export const COMMA_FEN_RULES = ['oware', 'togyzkumalak', 'bestemshe', 'mangala', 'backgammon', 'hyper', 'nackgammon'];
+export const MANCALA_FEN_VARIANT = ['oware', 'togyzkumalak', 'bestemshe', 'mangala'];
 
 export enum InvalidFen {
   Fen = 'ERR_FEN',
@@ -380,7 +380,7 @@ export const parseFenSquare = (rules: Rules) => (part: fp.Option<string>): Resul
     ),
   );
 
-export const parseLastMove = (rules: Rules) => (part: fp.Option<string>): Result<fp.Option<Move>, FenError> =>
+export const parseLastMove = (rules: Rules) => (part: fp.Option<string>): Result<fp.Option<Action>, FenError> =>
   fp.pipe(
     part,
     O.filter(part => part.includes('½')),
@@ -980,7 +980,7 @@ export const parseDefaultFen = (rules: Rules) => (fen: string): Result<Setup, Fe
 // ------------------------------------------------------------------------------
 // Regular fen parsing
 export const parseFen = (rules: Rules) => (fen: string): Result<Setup, FenError> => {
-  if (rules === 'oware' || rules === 'togyzkumalak' || rules === 'bestemshe') {
+  if (rules === 'oware' || rules === 'togyzkumalak' || rules === 'bestemshe' || rules === 'mangala') {
     return parseMancalaFen(rules)(fen);
   } else if (rules === 'go9x9' || rules === 'go13x13' || rules === 'go19x19') {
     return parseGoFen(rules)(fen);
@@ -1150,7 +1150,7 @@ const backgammonFenParts = (setup: Setup): string[] => [
 
 const playerTurn = (setup: Setup): string => (setup.turn === 'p1' ? 'w' : 'b');
 
-export const makeLastMove = (rules: Rules) => (move: Move): string => `½${makeUci(rules)(move)}`;
+export const makeLastMove = (rules: Rules) => (move: Action): string => `½${makeUci(rules)(move)}`;
 
 const chessVariantFenParts = (rules: Rules) => (setup: Setup, opts?: FenOpts): string[] => [
   playerTurn(setup),

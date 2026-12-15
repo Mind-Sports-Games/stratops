@@ -50,6 +50,7 @@ const readers: Partial<Record<`${VariantKey}`, ScoreReader>> = {
   oware,
   togyzkumalak,
   bestemshe: togyzkumalak,
+  mangala: togyzkumalak,
   abalone,
   grandabalone: abalone,
   backgammon,

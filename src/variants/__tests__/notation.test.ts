@@ -511,6 +511,79 @@ test('moveFromNotationStyle oware b2 pos stone', () => {
   expect(notation).toBe('e');
 });
 
+// Mangala
+test('moveFromNotationStyle mangala c1 move from starting', () => {
+  const move = {
+    san: '',
+    uci: 'c1f1',
+    fen: '4S,4S,4S,4S,4S,4S/4S,4S,1S,5S,5S,5S 0 0 N 1',
+    prevFen: '4S,4S,4S,4S,4S,4S/4S,4S,4S,4S,4S,4S 0 0 S 1',
+  };
+
+  const notation = variantClass('mangala').computeMoveNotation(move);
+  expect(notation).toBe('36');
+});
+
+test('moveFromNotationStyle mangala d1 lift into the store', () => {
+  const move = {
+    san: '',
+    uci: '^d1',
+    fen: '4S,4S,4S,4S,4S,4S/4S,4S,4S,1S,5S,5S 1 0 S 1',
+    prevFen: '4S,4S,4S,4S,4S,4S/4S,4S,4S,4S,4S,4S 0 0 S 1',
+  };
+
+  const notation = variantClass('mangala').computeMoveNotation(move);
+  expect(notation).toBe('4M');
+});
+
+test('moveFromNotationStyle mangala b2 pit is numbered from p2 side', () => {
+  const move = {
+    san: '',
+    uci: 'b2a1',
+    fen: '5S,1S,4S,4S,4S,4S/5S,4S,4S,4S,4S,4S 0 1 S 2',
+    prevFen: '4S,4S,4S,4S,4S,4S/4S,4S,4S,4S,4S,4S 0 0 N 1',
+  };
+
+  const notation = variantClass('mangala').computeMoveNotation(move);
+  expect(notation).toBe('51');
+});
+
+test('moveFromNotationStyle mangala capture by making an opponent pit even', () => {
+  const move = {
+    san: '',
+    uci: 'c1f2',
+    fen: '4S,4S,4S,4S,4S,1/4S,4S,1S,5S,5S,5S 5 0 N 1',
+    prevFen: '4S,4S,4S,4S,4S,3S/4S,4S,6S,4S,4S,4S 0 0 S 1',
+  };
+
+  const notation = variantClass('mangala').computeMoveNotation(move);
+  expect(notation).toBe('31x');
+});
+
+test('moveFromNotationStyle mangala capture by landing in an own empty pit', () => {
+  const move = {
+    san: '',
+    uci: 'a1b1',
+    fen: '4S,1,4S,4S,4S,4S/2,4S,4S,4S,4S 5 0 N 1',
+    prevFen: '4S,4S,4S,4S,4S,4S/1S,1,4S,4S,4S,4S 0 0 S 1',
+  };
+
+  const notation = variantClass('mangala').computeMoveNotation(move);
+  expect(notation).toBe('12x');
+});
+
+test('moveFromNotationStyle mangala no capture when the end sweep empties the board', () => {
+  const move = {
+    san: '',
+    uci: 'f1f2',
+    fen: '6 24 24 N 1',
+    prevFen: '5S,1,1,1,1,1/5,3S 21 19 S 1',
+  };
+
+  const notation = variantClass('mangala').computeMoveNotation(move);
+  expect(notation).toBe('61');
+});
+
 // Backgammon
 test('moveFromNotationStyle backgammon a2c1 from starting', () => {
   const move = {

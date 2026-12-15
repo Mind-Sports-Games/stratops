@@ -1,6 +1,6 @@
 import { expect, test } from '@jest/globals';
 import { Chess } from './chess.js';
-import { chessgroundDests, scalachessCharPair } from './compat.js';
+import { chessgroundDests, chessgroundMove, scalachessCharPair } from './compat.js';
 import { parseFen } from './fen.js';
 import { parseUci } from './util.js';
 
@@ -34,4 +34,9 @@ test('uci char pair', () => {
   // drops
   expect(charPair(uci('P@a1')!)).toBe('#\x8f');
   expect(charPair(uci('Q@h8')!)).toBe('b\x8b');
+});
+test('a lift is one chessground square and has no scalachess char pair', () => {
+  const lift = parseUci('mangala')('^d1')!;
+  expect(chessgroundMove('mangala')(lift)).toEqual(['d1']);
+  expect(() => scalachessCharPair('mangala')(lift)).toThrow();
 });

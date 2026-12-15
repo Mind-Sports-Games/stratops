@@ -14,9 +14,9 @@ import {
 import type { Setup } from '../../setup';
 import { SquareSet } from '../../squareSet';
 import {
+  type Action,
   type BoardDimensions,
   isDrop,
-  type Move,
   type OpeningStep,
   type Outcome,
   type Piece,
@@ -312,12 +312,12 @@ export abstract class GameFamily extends Variant {
     return SquareSet.empty();
   }
 
-  override isLegal(move: Move, _ctx?: Context): boolean {
+  override isLegal(move: Action, _ctx?: Context): boolean {
     return isDrop(move) && move.role === this.nextColour()
       && move.to >= 0 && move.to < this.variant.width * this.variant.height && this.dropAllowed()(move.to);
   }
 
-  override play(move: Move): void {
+  override play(move: Action): void {
     if (!isDrop(move)) return;
     if (this.openingStep === 'x') {
       this.offered = [...this.offered, move.to].sort((a, b) => a - b);
